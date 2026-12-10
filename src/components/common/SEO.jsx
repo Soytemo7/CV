@@ -1,22 +1,36 @@
+
 import { Helmet } from "react-helmet-async";
 
+const SITE_URL = "https://manuelparraflores.com/";
+
 export default function SEO() {
+  const personSchema = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: "Manuel Cuauhtémoc Parra Flores",
+    url: SITE_URL,
+    jobTitle:
+      "Desarrollador de Software, Ingeniero en Computación, Doctor en Derecho Fiscal y Contador Público",
+    sameAs: [
+      "https://github.com/soytemo7",
+    ],
+  };
+
   return (
     <Helmet>
-
+      {/* SEO principal */}
       <title>
-        Manuel Cuauhtémoc Parra Flores | Ingeniero en Computación,
-        Software, Tecnología y Derecho
+        Manuel Cuauhtémoc Parra Flores | Software, Tecnología, Derecho y Finanzas
       </title>
 
       <meta
         name="description"
-        content="Manuel Cuauhtémoc Parra Flores: Ingeniero en Computación, Desarrollador de software, Contador público, Abogado fiscalista y Docente universitario."
+        content="Sitio profesional de Manuel Cuauhtémoc Parra Flores: desarrollador de software, ingeniero en sistemas, doctor en derecho fiscal, contador público, abogado fiscalista y docente universitario."
       />
 
       <meta
         name="keywords"
-        content="Manuel Cuauhtémoc Parra Flores, Ingeniero en Computación, desarrollo de software, ingeniería de software, programación, sistemas computacionales, tecnología, transformación digital, inteligencia artificial, derecho fiscal, contador público, finanzas, administración, docente universitario"
+        content="Manuel Cuauhtémoc Parra Flores, desarrollador de software, ingeniero en computación, ingeniería de software, programación, sistemas computacionales, tecnología, transformación digital, inteligencia artificial, derecho fiscal, contador público, finanzas, administración, docente universitario"
       />
 
       <meta
@@ -29,37 +43,16 @@ export default function SEO() {
         content="Manuel Cuauhtémoc Parra Flores"
       />
 
-      <meta
-        name="robots"
-        content="index, follow"
-      />
+      <meta name="robots" content="index, follow" />
+      <meta name="googlebot" content="index, follow" />
 
-      <meta
-        name="googlebot"
-        content="index, follow"
-      />
+      {/* URL canónica */}
+      <link rel="canonical" href={SITE_URL} />
 
-      <link
-        rel="canonical"
-        href="https://soytemo7.github.io/CV/"
-      />
-
-      {/* Schema.org */}
-
+      {/* Datos estructurados Schema.org */}
       <script type="application/ld+json">
-        {JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Person",
-          name: "Manuel Cuauhtémoc Parra Flores",
-          url: "https://soytemo7.github.io/CV/",
-          jobTitle:
-            "Ingeniero en Computación, Desarrollador de Software, Contador Público y Abogado Fiscalista",
-          sameAs: [
-            "https://github.com/soytemo7",
-          ],
-        })}
+        {JSON.stringify(personSchema)}
       </script>
-
     </Helmet>
   );
 }
