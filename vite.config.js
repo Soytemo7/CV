@@ -5,6 +5,6 @@ export default defineConfig(({ mode }) => ({
   plugins: [react()],
   
   base: mode === "production"
-    ? "/CV/"
+    ? "/"
     : "/"
 }))
