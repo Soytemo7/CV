@@ -1,4 +1,9 @@
+
+import { useNotification } from "../../hooks/useNotificacion";
+
 function ThemeToggle({ isDark, setIsDark }) {
+
+  const notification = useNotification();
 
   const toggleTheme = () => {
 
@@ -14,6 +19,18 @@ function ThemeToggle({ isDark, setIsDark }) {
     window.dispatchEvent(
       new Event("themechange")
     );
+
+    notification.info({
+      title: "Tema actualizado",
+      description:
+        "Si algunos elementos visuales no se actualizan correctamente, puedes refrescar la página para aplicar todos los cambios de estilo.",
+      placement: "topRight",
+      duration: 7,
+      showProgress: true,
+      pauseOnHover: true,
+      closable: true,
+      className: "welcome-notification",
+    });
 
   };
 
@@ -42,7 +59,6 @@ function ThemeToggle({ isDark, setIsDark }) {
 
       </span>
 
-
       <span className="theme-toggle-label">
 
         {isDark
@@ -54,6 +70,7 @@ function ThemeToggle({ isDark, setIsDark }) {
 
     </button>
   );
+
 }
 
 export default ThemeToggle;
