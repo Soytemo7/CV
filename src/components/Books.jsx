@@ -1,6 +1,8 @@
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination, Autoplay } from "swiper/modules";
 
+import FiscalQuiz from "./FiscalQuiz";
+
 import "swiper/css";
 import "swiper/css/pagination";
 
@@ -226,6 +228,7 @@ function Books() {
 
       </div>
 
+      <FiscalQuiz />
 
     </section>
 
