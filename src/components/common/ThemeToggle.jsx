@@ -22,9 +22,9 @@ function ThemeToggle({ isDark, setIsDark }) {
     notification.info({
       title: "Tema actualizado",
       description:
-        "Si algunos elementos visuales no se actualizan correctamente, puedes refrescar la página para aplicar todos los cambios de estilo.",
+        "Si algunos elementos visuales no se actualizan correctamente, puedes volver a cargar la página presionando Ctrl + R en Windows o ⌘ + R en Mac para aplicar todos los cambios de estilo.",
       placement: "topRight",
-      duration: 7,
+      duration: 5,
       showProgress: true,
       pauseOnHover: true,
       closable: true,
