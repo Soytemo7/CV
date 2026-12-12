@@ -925,7 +925,7 @@ function PrivateSidebar() {
             <span
               className="private-sidebar-item-text"
             >
-              Volver a mi CV
+              Volver al CV
             </span>
 
           </div>
