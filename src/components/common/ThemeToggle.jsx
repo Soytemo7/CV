@@ -1,5 +1,4 @@
-
-import { useNotification } from "../../hooks/useNotificacion";
+import { useNotification } from "../../hooks/useNotification";
 
 function ThemeToggle({ isDark, setIsDark }) {
 
