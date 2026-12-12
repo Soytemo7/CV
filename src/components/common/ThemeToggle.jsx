@@ -22,7 +22,7 @@ function ThemeToggle({ isDark, setIsDark }) {
     notification.info({
       title: "Tema actualizado",
       description:
-        "Si algunos elementos visuales no se actualizan correctamente, puedes volver a cargar la página presionando Ctrl + R en Windows o ⌘ + R en Mac para aplicar todos los cambios de estilo.",
+        "Si algunos elementos visuales no se actualizan correctamente, puedes recargar la página usando Ctrl + F5 en Windows o ⌘ + Shift + R en Mac para actualizar los estilos y recursos.",
       placement: "topRight",
       duration: 5,
       showProgress: true,
