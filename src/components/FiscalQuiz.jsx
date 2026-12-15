@@ -173,11 +173,22 @@ function FiscalQuizButton({
 }
 
 export default function FiscalQuiz() {
-  const [isDark, setIsDark] = useState(
-    () =>
-      typeof window !== "undefined" &&
-      window.localStorage.getItem("theme") === "dark"
-  );
+  const [isDark, setIsDark] = useState(() => {
+
+    if (typeof window === "undefined") {
+      return true;
+    }
+
+    const savedTheme = window.localStorage.getItem("theme");
+
+    // Primera visita: modo oscuro por defecto.
+    if (savedTheme === null) {
+      return true;
+    }
+
+    return savedTheme === "dark";
+
+  });
 
   const [phase, setPhase] = useState("intro");
   const [questions, setQuestions] = useState([]);
