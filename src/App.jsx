@@ -98,6 +98,11 @@ function App() {
     const savedTheme =
       localStorage.getItem("theme");
 
+    // Primera visita: modo oscuro por defecto.
+    if (savedTheme === null) {
+      return true;
+    }
+
     return savedTheme === "dark";
 
   });

@@ -11,9 +11,18 @@ function Contact() {
   # THEME
   ============================================================ */
 
-  const [isDark, setIsDark] = useState(
-  localStorage.getItem("theme") === "dark"
-);
+const [isDark, setIsDark] = useState(() => {
+
+  const savedTheme = localStorage.getItem("theme");
+
+  // Primera visita: modo oscuro por defecto.
+  if (savedTheme === null) {
+    return true;
+  }
+
+  return savedTheme === "dark";
+
+});
 
 useEffect(() => {
 
