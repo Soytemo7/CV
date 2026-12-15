@@ -199,10 +199,18 @@ export default function FiscalQuiz() {
 
   useEffect(() => {
     const updateTheme = () => {
-      setIsDark(window.localStorage.getItem("theme") === "dark");
+      const savedTheme = window.localStorage.getItem("theme");
+
+      // Primera visita: conservar el modo oscuro por defecto.
+      setIsDark(
+        savedTheme === null
+          ? true
+          : savedTheme === "dark"
+      );
     };
 
     updateTheme();
+
     window.addEventListener("themechange", updateTheme);
 
     return () => {
