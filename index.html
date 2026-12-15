@@ -62,6 +62,25 @@
     content="https://manuelparraflores.com/"
   />
 
+  <script>
+    (function () {
+      const savedTheme = localStorage.getItem("theme");
+
+      const theme =
+        savedTheme === null
+          ? "dark"
+          : savedTheme;
+
+      document.documentElement.setAttribute(
+        "data-theme",
+        theme
+      );
+
+      document.documentElement.style.colorScheme =
+        theme;
+    })();
+</script>
+
   <!-- Favicons -->
   <link
     rel="apple-touch-icon"
