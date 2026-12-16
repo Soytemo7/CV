@@ -1,0 +1,43 @@
+
+/* ============================================================
+   STATS VIDEO — PRESENTACIÓN PROFESIONAL
+   Archivo: src/styles/stats-video.css
+   ============================================================ */
+
+.stats-video {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin: 55px auto 0;
+  overflow: hidden;
+  background: #071525;
+  border-radius: 12px;
+  isolation: isolate;
+}
+
+.stats-video iframe {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* TABLET */
+
+@media (max-width: 991px) {
+  .stats-video {
+    margin-top: 45px;
+    border-radius: 10px;
+  }
+}
+
+/* MÓVIL */
+
+@media (max-width: 576px) {
+  .stats-video {
+    margin-top: 35px;
+    border-radius: 8px;
+  }
+}
