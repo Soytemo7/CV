@@ -1,59 +1,43 @@
+
 import { useState, useEffect } from "react";
 import { useNotification } from "../hooks/useNotification";
 import ContactTechMarquee from "../components/ContactTechMarquee";
 import FlowingMenu from "../components/FlowingMenu";
+import "../styles/stats-video.css";
 
 function Contact() {
-
   const notification = useNotification();
 
   /* ============================================================
-  # THEME
-  ============================================================ */
+     # THEME
+     ============================================================ */
 
-const [isDark, setIsDark] = useState(() => {
+  const [isDark, setIsDark] = useState(() => {
+    const savedTheme = localStorage.getItem("theme");
 
-  const savedTheme = localStorage.getItem("theme");
+    // Primera visita: modo oscuro por defecto.
+    if (savedTheme === null) {
+      return true;
+    }
 
-  // Primera visita: modo oscuro por defecto.
-  if (savedTheme === null) {
-    return true;
-  }
+    return savedTheme === "dark";
+  });
 
-  return savedTheme === "dark";
+  useEffect(() => {
+    const updateTheme = () => {
+      setIsDark(localStorage.getItem("theme") === "dark");
+    };
 
-});
+    window.addEventListener("themechange", updateTheme);
 
-useEffect(() => {
-
-  const updateTheme = () => {
-
-    setIsDark(
-      localStorage.getItem("theme") === "dark"
-    );
-
-  };
-
-  window.addEventListener(
-    "themechange",
-    updateTheme
-  );
-
-  return () => {
-
-    window.removeEventListener(
-      "themechange",
-      updateTheme
-    );
-
-  };
-
-}, []);
-
+    return () => {
+      window.removeEventListener("themechange", updateTheme);
+    };
+  }, []);
 
   /* ============================================================
-  # CONTACT FORM
-  ============================================================ */
+     # CONTACT FORM
+     ============================================================ */
 
   const [formData, setFormData] = useState({
     name: "",
@@ -62,36 +46,27 @@ useEffect(() => {
     message: ""
   });
 
-
   const [sending, setSending] = useState(false);
 
-
   const handleChange = (e) => {
-
     setFormData({
       ...formData,
       [e.target.name]: e.target.value
     });
-
   };
 
-
   const handleSubmit = async (e) => {
-
     e.preventDefault();
 
     setSending(true);
 
-
     try {
-
       const data = new FormData();
 
       data.append("name", formData.name);
       data.append("email", formData.email);
       data.append("subject", formData.subject);
       data.append("message", formData.message);
-
 
       const response = await fetch(
         "https://formsubmit.co/ajax/manuel_fusion@hotmail.com",
@@ -101,9 +76,7 @@ useEffect(() => {
         }
       );
 
-
       if (response.ok) {
-
         notification.success({
           title: "¡Mensaje enviado!",
           description:
@@ -113,9 +86,8 @@ useEffect(() => {
           showProgress: true,
           pauseOnHover: true,
           closable: true,
-          className: "welcome-notification",
+          className: "welcome-notification"
         });
-
 
         setFormData({
           name: "",
@@ -124,9 +96,7 @@ useEffect(() => {
           message: ""
         });
 
-
       } else {
-
         notification.error({
           title: "Error al enviar",
           description:
@@ -136,16 +106,12 @@ useEffect(() => {
           showProgress: true,
           pauseOnHover: true,
           closable: true,
-          className: "welcome-notification",
+          className: "welcome-notification"
         });
-
       }
 
-
     } catch (error) {
-
       console.error(error);
-
 
       notification.error({
         title: "Error de conexión",
@@ -156,29 +122,24 @@ useEffect(() => {
         showProgress: true,
         pauseOnHover: true,
         closable: true,
-        className: "welcome-notification",
+        className: "welcome-notification"
       });
 
     }
 
-
     setSending(false);
-
   };
 
-
   /* ============================================================
-  # RENDER
-  ============================================================ */
+     # RENDER
+     ============================================================ */
 
   return (
-
     <section className="contact section">
 
-
       {/* ========================================================
-      # AUTORIDADES FISCALES
-      ======================================================== */}
+          # AUTORIDADES FISCALES
+          ======================================================== */}
 
       <div
         className="container section-title"
@@ -195,7 +156,6 @@ useEffect(() => {
           </p>
 
         </div>
-
 
         <div
           style={{
@@ -240,12 +200,12 @@ useEffect(() => {
 
         </div>
 
-
         {/* ======================================================
-        # CONTACTO
-        ====================================================== */}
+            # CONTACTO
+            ====================================================== */}
 
         <div id="contact"></div>
+
         <h2>Contacto</h2>
 
         <p>
@@ -255,10 +215,9 @@ useEffect(() => {
 
       </div>
 
-
       {/* ========================================================
-      # CONTACT INFORMATION + FORM
-      ======================================================== */}
+          # CONTACT INFORMATION + FORM
+          ======================================================== */}
 
       <div
         className="container"
@@ -268,13 +227,11 @@ useEffect(() => {
 
         <div className="row gy-4">
 
-
           {/* ====================================================
-          # CONTACT INFORMATION
-          ==================================================== */}
+              # CONTACT INFORMATION
+              ==================================================== */}
 
           <div className="col-lg-4">
-
 
             <div
               className="info-item d-flex"
@@ -296,7 +253,6 @@ useEffect(() => {
 
             </div>
 
-
             <div
               className="info-item d-flex"
               data-aos="fade-up"
@@ -316,7 +272,6 @@ useEffect(() => {
               </div>
 
             </div>
-
 
             <div
               className="info-item d-flex"
@@ -340,16 +295,13 @@ useEffect(() => {
 
             </div>
 
-
           </div>
 
-
           {/* ====================================================
-          # CONTACT FORM
-          ==================================================== */}
+              # CONTACT FORM
+              ==================================================== */}
 
           <div className="col-lg-8">
-
 
             <form
               id="contact-form"
@@ -360,7 +312,6 @@ useEffect(() => {
             >
 
               <div className="row gy-4">
-
 
                 <div className="col-md-6">
 
@@ -382,7 +333,6 @@ useEffect(() => {
 
                 </div>
 
-
                 <div className="col-md-6">
 
                   <div className="contact-field">
@@ -402,7 +352,6 @@ useEffect(() => {
                   </div>
 
                 </div>
-
 
                 <div className="col-md-12">
 
@@ -424,7 +373,6 @@ useEffect(() => {
 
                 </div>
 
-
                 <div className="col-md-12">
 
                   <div className="contact-field">
@@ -445,7 +393,6 @@ useEffect(() => {
 
                 </div>
 
-
                 <div className="col-md-12 text-center">
 
                   <button
@@ -462,7 +409,6 @@ useEffect(() => {
 
                 </div>
 
-
               </div>
 
             </form>
@@ -473,18 +419,34 @@ useEffect(() => {
 
       </div>
 
-
       {/* ========================================================
-      # TECHNOLOGIES
-      ======================================================== */}
+          # TECHNOLOGIES
+          ======================================================== */}
 
       <ContactTechMarquee />
 
+      {/* ========================================================
+          # PRESENTACIÓN EN VIDEO
+          ======================================================== */}
+
+      <div className="container">
+
+        <div className="stats-video">
+
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/eZIJU7ZHLfA?autoplay=1&mute=1&loop=1&playlist=eZIJU7ZHLfA&controls=0&playsinline=1&rel=0&disablekb=1&fs=0"
+            title="Presentación profesional"
+            allow="autoplay; encrypted-media"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen={false}
+          ></iframe>
+
+        </div>
+
+      </div>
+
     </section>
-
   );
-
 }
-
 
 export default Contact;
