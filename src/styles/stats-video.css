@@ -272,3 +272,36 @@
     width: 85px;
   }
 }
+
+/* ============================================================
+   CONTROLES — APARICIÓN Y DESAPARICIÓN SUAVE
+   ============================================================ */
+
+.stats-video-controls {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transform: translateY(10px);
+
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s ease,
+    visibility 0s linear 0.4s;
+}
+
+/* Aparecer al pasar el mouse */
+
+.stats-video:hover .stats-video-controls,
+.stats-video:focus-within .stats-video-controls {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+
+  transform: translateY(0);
+
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s ease,
+    visibility 0s;
+}
