@@ -1,5 +1,5 @@
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useNotification } from "../hooks/useNotification";
 import ContactTechMarquee from "../components/ContactTechMarquee";
 import FlowingMenu from "../components/FlowingMenu";
@@ -34,6 +34,69 @@ function Contact() {
       window.removeEventListener("themechange", updateTheme);
     };
   }, []);
+
+  /* ============================================================
+     # VIDEO SOUND CONTROL
+     ============================================================ */
+
+  const videoIframeRef = useRef(null);
+
+  const [isVideoMuted, setIsVideoMuted] = useState(true);
+  const [videoVolume, setVideoVolume] = useState(50);
+
+  // Envía comandos al reproductor de YouTube.
+  const sendVideoCommand = (func, args = []) => {
+    const iframe = videoIframeRef.current;
+
+    if (!iframe || !iframe.contentWindow) return;
+
+    iframe.contentWindow.postMessage(
+      JSON.stringify({
+        event: "command",
+        func,
+        args
+      }),
+      "https://www.youtube-nocookie.com"
+    );
+  };
+
+  // Configura el volumen inicial del reproductor.
+  const handleVideoLoad = () => {
+    sendVideoCommand("setVolume", [videoVolume]);
+    sendVideoCommand("mute");
+  };
+
+  // Activa o silencia el audio.
+  const handleToggleVideoSound = () => {
+    if (isVideoMuted) {
+      if (videoVolume === 0) {
+        setVideoVolume(50);
+        sendVideoCommand("setVolume", [50]);
+      }
+
+      sendVideoCommand("unMute");
+      setIsVideoMuted(false);
+    } else {
+      sendVideoCommand("mute");
+      setIsVideoMuted(true);
+    }
+  };
+
+  // Control deslizante de volumen.
+  const handleVideoVolumeChange = (e) => {
+    const volume = Number(e.target.value);
+
+    setVideoVolume(volume);
+    sendVideoCommand("setVolume", [volume]);
+
+    if (volume === 0) {
+      sendVideoCommand("mute");
+      setIsVideoMuted(true);
+    } else {
+      sendVideoCommand("unMute");
+      setIsVideoMuted(false);
+    }
+  };
 
   /* ============================================================
      # CONTACT FORM
@@ -125,9 +188,9 @@ function Contact() {
         className: "welcome-notification"
       });
 
+    } finally {
+      setSending(false);
     }
-
-    setSending(false);
   };
 
   /* ============================================================
@@ -434,12 +497,71 @@ function Contact() {
         <div className="stats-video">
 
           <iframe
-            src="https://www.youtube-nocookie.com/embed/eZIJU7ZHLfA?autoplay=1&mute=1&loop=1&playlist=eZIJU7ZHLfA&controls=0&playsinline=1&rel=0&disablekb=1&fs=0"
+            ref={videoIframeRef}
+            onLoad={handleVideoLoad}
+            src={`https://www.youtube-nocookie.com/embed/eZIJU7ZHLfA?autoplay=1&mute=1&loop=1&playlist=eZIJU7ZHLfA&controls=0&playsinline=1&rel=0&disablekb=1&fs=0&enablejsapi=1&origin=${encodeURIComponent(window.location.origin)}`}
             title="Presentación profesional"
             allow="autoplay; encrypted-media"
             referrerPolicy="strict-origin-when-cross-origin"
             allowFullScreen={false}
           ></iframe>
+
+          {/* CONTROLES DE VOLUMEN */}
+
+          <div className="stats-video-controls">
+
+            <button
+              type="button"
+              className="stats-video-sound"
+              onClick={handleToggleVideoSound}
+              aria-label={
+                isVideoMuted
+                  ? "Activar sonido"
+                  : "Silenciar video"
+              }
+              title={
+                isVideoMuted
+                  ? "Activar sonido"
+                  : "Silenciar sonido"
+              }
+            >
+
+              <i
+                className={`bi ${
+                  isVideoMuted || videoVolume === 0
+                    ? "bi-volume-mute-fill"
+                    : videoVolume < 50
+                      ? "bi-volume-down-fill"
+                      : "bi-volume-up-fill"
+                }`}
+              ></i>
+
+            </button>
+
+            <div className="stats-video-volume">
+
+              <input
+                type="range"
+                className="stats-video-volume-slider"
+                min="0"
+                max="100"
+                step="1"
+                value={videoVolume}
+                onChange={handleVideoVolumeChange}
+                aria-label="Volumen del video"
+                aria-valuetext={`${videoVolume}%`}
+                style={{
+                  "--volume-progress": `${videoVolume}%`
+                }}
+              />
+
+              <span className="stats-video-volume-value">
+                {videoVolume}%
+              </span>
+
+            </div>
+
+          </div>
 
         </div>
 

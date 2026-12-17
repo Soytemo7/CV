@@ -24,7 +24,192 @@
   border: 0;
 }
 
-/* TABLET */
+/* ============================================================
+   CONTROLES DE VIDEO
+   ============================================================ */
+
+.stats-video-controls {
+  position: absolute;
+  left: 18px;
+  right: auto;
+  bottom: 18px;
+  z-index: 10;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 7px 12px 7px 7px;
+
+  background: rgba(0, 0, 0, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 30px;
+
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.stats-video-controls:hover {
+  background: rgba(0, 0, 0, 0.82);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* ============================================================
+   BOTÓN DE SONIDO
+   ============================================================ */
+
+.stats-video-sound {
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 38px;
+  height: 38px;
+  padding: 0;
+
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.12);
+
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+
+  cursor: pointer;
+
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.stats-video-sound i {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.stats-video-sound:hover {
+  color: #ffffff;
+  background: #0878d1;
+  border-color: #0878d1;
+  transform: scale(1.08);
+}
+
+.stats-video-sound:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+/* ============================================================
+   BARRA DE VOLUMEN
+   ============================================================ */
+
+.stats-video-volume {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 145px;
+}
+
+.stats-video-volume-slider {
+  appearance: none;
+  -webkit-appearance: none;
+
+  width: 100%;
+  height: 5px;
+  margin: 0;
+
+  background: linear-gradient(
+    to right,
+    #168cf0 0%,
+    #168cf0 var(--volume-progress),
+    rgba(255, 255, 255, 0.35) var(--volume-progress),
+    rgba(255, 255, 255, 0.35) 100%
+  );
+
+  border: none;
+  border-radius: 10px;
+
+  cursor: pointer;
+  outline: none;
+}
+
+/* Chrome, Edge y Safari */
+
+.stats-video-volume-slider::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+
+  width: 13px;
+  height: 13px;
+
+  background: #ffffff;
+  border: 2px solid #168cf0;
+  border-radius: 50%;
+
+  box-shadow: 0 0 6px rgba(22, 140, 240, 0.55);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.stats-video-volume-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.25);
+  box-shadow: 0 0 10px rgba(22, 140, 240, 0.8);
+}
+
+/* Firefox */
+
+.stats-video-volume-slider::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+
+  background: #ffffff;
+  border: 2px solid #168cf0;
+  border-radius: 50%;
+
+  box-shadow: 0 0 6px rgba(22, 140, 240, 0.55);
+
+  cursor: pointer;
+}
+
+.stats-video-volume-slider::-moz-range-track {
+  height: 5px;
+  background: rgba(255, 255, 255, 0.35);
+  border-radius: 10px;
+}
+
+.stats-video-volume-slider::-moz-range-progress {
+  height: 5px;
+  background: #168cf0;
+  border-radius: 10px;
+}
+
+.stats-video-volume-slider:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 5px;
+}
+
+/* Porcentaje */
+
+.stats-video-volume-value {
+  min-width: 32px;
+
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================
+   TABLET
+   ============================================================ */
 
 @media (max-width: 991px) {
   .stats-video {
@@ -33,11 +218,57 @@
   }
 }
 
-/* MÓVIL */
+/* ============================================================
+   MÓVIL
+   ============================================================ */
 
 @media (max-width: 576px) {
   .stats-video {
     margin-top: 35px;
     border-radius: 8px;
+  }
+
+  .stats-video-controls {
+    left: 10px;
+    right: auto;
+    bottom: 10px;
+    gap: 8px;
+    padding: 5px 9px 5px 5px;
+  }
+
+  .stats-video-sound {
+    width: 34px;
+    height: 34px;
+  }
+
+  .stats-video-sound i {
+    font-size: 16px;
+  }
+
+  .stats-video-volume {
+    width: 105px;
+    gap: 6px;
+  }
+
+  .stats-video-volume-value {
+    min-width: 28px;
+    font-size: 10px;
+  }
+}
+
+/* ============================================================
+   MÓVILES PEQUEÑOS
+   ============================================================ */
+
+@media (max-width: 360px) {
+  .stats-video-controls {
+    left: 7px;
+    right: auto;
+    bottom: 7px;
+    gap: 6px;
+  }
+
+  .stats-video-volume {
+    width: 85px;
   }
 }
