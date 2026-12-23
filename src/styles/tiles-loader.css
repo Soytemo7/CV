@@ -1,0 +1,201 @@
+
+/* ============================================================
+   TILES LOADER — ORIGINKIT
+============================================================ */
+
+.tiles-loader {
+
+  position: fixed;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+
+  z-index: 99999;
+
+  overflow: hidden;
+
+  background: var(--tiles-background, #EEEAE3);
+
+  isolation: isolate;
+
+  container-type: size;
+
+  opacity: 1;
+
+  visibility: visible;
+
+  pointer-events: auto;
+
+  -webkit-user-select: none;
+  user-select: none;
+
+}
+
+
+/* ============================================================
+   MOSAICOS
+============================================================ */
+
+.tiles-loader-tile {
+
+  position: absolute;
+
+  background: var(--tiles-accent, #151412);
+
+  transform: scale(1);
+
+  transform-origin: center center;
+
+  will-change: transform;
+
+  backface-visibility: hidden;
+
+}
+
+
+/* ============================================================
+   SUPERFICIE CLARA
+============================================================ */
+
+.tiles-loader-paper {
+
+  position: absolute;
+
+  inset: 0;
+
+  background: var(--tiles-background, #EEEAE3);
+
+  opacity: 1;
+
+  pointer-events: none;
+
+}
+
+
+/* ============================================================
+   CONTADOR CENTRAL
+============================================================ */
+
+.tiles-loader-counter {
+
+  position: absolute;
+
+  inset: 0;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  color: #ffffff;
+
+  mix-blend-mode: difference;
+
+  pointer-events: none;
+
+  white-space: nowrap;
+
+  opacity: 0;
+
+  z-index: 2;
+
+}
+
+
+/* ============================================================
+   NÚMERO
+============================================================ */
+
+.tiles-loader-number {
+
+  display: inline-flex;
+
+  align-items: flex-start;
+
+  font-family:
+    "Instrument Serif",
+    "Times New Roman",
+    Times,
+    serif;
+
+  font-size: min(30cqh, 40cqw);
+
+  font-weight: 400;
+
+  line-height: 1;
+
+  letter-spacing: -0.04em;
+
+  font-variant-numeric: tabular-nums;
+
+}
+
+
+/* ============================================================
+   SÍMBOLO PORCENTAJE
+============================================================ */
+
+.tiles-loader-symbol {
+
+  display: inline-block;
+
+  margin-top: 0.9em;
+
+  margin-left: 0.08em;
+
+  font-size: 0.3em;
+
+  font-style: italic;
+
+  line-height: 1;
+
+}
+
+
+/* ============================================================
+   TABLET Y MÓVIL
+============================================================ */
+
+@media (max-width: 768px) {
+
+  .tiles-loader-number {
+
+    font-size: min(30cqh, 45cqw);
+
+  }
+
+}
+
+
+/* ============================================================
+   PANTALLAS PEQUEÑAS
+============================================================ */
+
+@media (max-width: 380px) {
+
+  .tiles-loader-number {
+
+    font-size: min(27cqh, 43cqw);
+
+  }
+
+}
+
+
+/* ============================================================
+   ACCESIBILIDAD
+============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .tiles-loader-tile {
+
+    will-change: auto;
+
+  }
+
+}
