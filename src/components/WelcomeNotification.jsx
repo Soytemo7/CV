@@ -502,7 +502,7 @@ function WelcomeNotification() {
                   : "bottomRight",
 
               duration:
-                10,
+                12,
 
               showProgress:
                 true,
