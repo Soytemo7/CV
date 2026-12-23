@@ -1,15 +1,16 @@
+
 import SEO from "../components/common/SEO";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import ScrollTop from "../components/common/ScrollTop";
 import ThemeToggle from "../components/common/ThemeToggle";
-import ManuelAI
-  from "../components/ai/ManuelAI.jsx";
+import ManuelAI from "../components/ai/ManuelAI.jsx";
 
 import useAOS from "../hooks/useAOS";
 import usePureCounter from "../hooks/usePureCounter";
 
 import "../styles/certificate-verify-button.css";
+import "../styles/floating-logo.css";
 
 function MainLayout({ children, isDark, setIsDark }) {
 
@@ -20,6 +21,14 @@ function MainLayout({ children, isDark, setIsDark }) {
     <>
 
       <SEO />
+
+      {/* LOGO FLOTANTE */}
+      <div className="floating-logo">
+        <img
+          src={`${import.meta.env.BASE_URL}img/logo.png`}
+          alt="Logo"
+        />
+      </div>
 
       <Header
         isDark={isDark}

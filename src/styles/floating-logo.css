@@ -1,0 +1,100 @@
+
+/* ==========================================================
+   LOGO FLOTANTE
+========================================================== */
+
+.floating-logo {
+  position: fixed;
+  bottom: 28px;
+  left: 28px;
+
+  width: 255px;
+  height: 255px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  z-index: 999;
+
+  background: transparent;
+  border: none;
+  padding: 0;
+
+  cursor: pointer;
+
+  transition: transform 0.35s ease;
+
+  -webkit-tap-highlight-color: transparent;
+}
+
+.floating-logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+
+  background: transparent;
+  border: none;
+
+  user-select: none;
+  pointer-events: none;
+}
+
+.floating-logo:hover {
+  transform: scale(1.06);
+}
+
+.floating-logo:active {
+  transform: scale(0.96);
+}
+
+/* ==========================================================
+   TABLETS
+========================================================== */
+
+@media (max-width: 991px) {
+  .floating-logo {
+    width: 210px;
+    height: 210px;
+    bottom: 22px;
+    left: 22px;
+  }
+}
+
+/* ==========================================================
+   MÓVILES
+========================================================== */
+
+@media (max-width: 768px) {
+  .floating-logo {
+    width: 174px;
+    height: 174px;
+    bottom: 18px;
+    left: 16px;
+  }
+}
+
+/* ==========================================================
+   MÓVILES PEQUEÑOS
+========================================================== */
+
+@media (max-width: 380px) {
+  .floating-logo {
+    width: 150px;
+    height: 150px;
+    bottom: 14px;
+    left: 12px;
+  }
+}
+
+/* ==========================================================
+   ACCESIBILIDAD
+========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-logo {
+    transition: none;
+  }
+}
