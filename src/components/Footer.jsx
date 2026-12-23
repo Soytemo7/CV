@@ -1,3 +1,5 @@
+import Blaze from "./Blaze";
+
 function Footer({ isDark }) {
   return (
     <footer
@@ -9,7 +11,51 @@ function Footer({ isDark }) {
       }`}
     >
 
-      <div className="container">
+      <style>{`
+        #footer {
+          position: relative;
+          isolation: isolate;
+          overflow: hidden;
+        }
+
+        #footer .footer-blaze-background {
+          position: absolute;
+          inset: 0;
+          z-index: 0;
+          pointer-events: none;
+          overflow: hidden;
+        }
+
+        #footer .footer-blaze-background > * {
+          width: 100%;
+          height: 100%;
+        }
+
+        #footer .footer-blaze-background canvas {
+          display: block;
+          width: 100%;
+          height: 100%;
+        }
+
+        #footer .footer-content {
+          position: relative;
+          z-index: 1;
+        }
+      `}</style>
+
+      {/* ================================================
+          FONDO ANIMADO BLAZE
+      ================================================= */}
+
+      <div className="footer-blaze-background">
+        <Blaze />
+      </div>
+
+      {/* ================================================
+          CONTENIDO DEL FOOTER
+      ================================================= */}
+
+      <div className="container footer-content">
 
         <h3 className="sitename">
           Dr. Manuel Parra
@@ -21,7 +67,6 @@ function Footer({ isDark }) {
           con experiencia en docencia, investigación y
           transformación digital.
         </p>
-
 
         <div className="social-links d-flex justify-content-center">
 
@@ -38,7 +83,6 @@ function Footer({ isDark }) {
             <i className="bi bi-facebook"></i>
           </a>
 
-
           {/*================================================
           # INSTAGRAM
           =================================================*/}
@@ -51,7 +95,6 @@ function Footer({ isDark }) {
           >
             <i className="bi bi-instagram"></i>
           </a>
-
 
           {/*================================================
           # GITHUB
@@ -68,7 +111,6 @@ function Footer({ isDark }) {
 
         </div>
 
-
         <div className="container">
 
           <div className="copyright">
@@ -77,18 +119,15 @@ function Footer({ isDark }) {
               Copyright
             </span>
 
-
             <strong className="px-1 sitename">
               Manuel Parra
             </strong>
-
 
             <span>
               Todos los derechos reservados
             </span>
 
           </div>
-
 
           <div className="credits">
 
@@ -102,9 +141,7 @@ function Footer({ isDark }) {
               BootstrapMade (Alex Smith)
             </a>
 
-
             {" "}distribuido por{" "}
-
 
             <a
               href="https://themewagon.com/"
@@ -114,9 +151,7 @@ function Footer({ isDark }) {
               ThemeWagon
             </a>
 
-
             <br />
-
 
             Adaptación, personalización y contenido realizado por{" "}
 
