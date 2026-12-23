@@ -1,3 +1,5 @@
+import KineticType from "./KineticType";
+
 function Resume() {
   return (
     <section id="resume" className="resume section">
@@ -584,6 +586,24 @@ function Resume() {
         </div>
 
       </div>      
+
+      <div
+        className="container"
+        data-aos="fade-up"
+        data-aos-delay="100"
+      >
+        <div
+          style={{
+            width: "100%",
+            height: "450px",
+            marginTop: "10px",
+            borderRadius: "16px",
+            overflow: "hidden",
+          }}
+        >
+          <KineticType />
+        </div>
+      </div>
 
     </section>
   );

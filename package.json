@@ -31,6 +31,7 @@
     "react-router-dom": "^7.18.2",
     "react-youtube": "^10.1.0",
     "swiper": "^14.0.7",
+    "three": "^0.188.0",
     "typed.js": "^3.0.0"
   },
   "devDependencies": {
