@@ -502,7 +502,7 @@ function WelcomeNotification() {
                   : "bottomRight",
 
               duration:
-                12,
+                8,
 
               showProgress:
                 true,
@@ -582,7 +582,7 @@ function WelcomeNotification() {
           : "bottomRight",
 
       duration:
-        8,
+        12,
 
       showProgress:
         true,
